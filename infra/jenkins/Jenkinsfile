@@ -1,0 +1,38 @@
+pipeline {
+  agent any
+
+  environment {
+    PYTHONUNBUFFERED = '1'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Python deps') {
+      steps {
+        sh 'python -V'
+        sh 'python -m venv .venv'
+        sh '. .venv/bin/activate && pip install -r requirements.txt'
+      }
+    }
+
+    stage('Smoke import') {
+      steps {
+        sh '. .venv/bin/activate && python -c \"import shared, services\"'
+      }
+    }
+
+    stage('Build images') {
+      steps {
+        sh 'docker build -t claims-producer:local -f services/producer/Dockerfile .'
+        sh 'docker build -t claims-processor:local -f services/processor/Dockerfile .'
+        sh 'docker build -t claims-loader:local -f services/loader/Dockerfile .'
+      }
+    }
+  }
+}
+

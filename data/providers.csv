@@ -1,0 +1,4 @@
+provider_id,specialty,in_network
+PRV-0000000001,primary_care,true
+PRV-0000000002,cardiology,true
+PRV-0000000003,orthopedics,false

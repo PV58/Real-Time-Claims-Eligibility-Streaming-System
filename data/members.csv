@@ -1,0 +1,4 @@
+member_id,state,plan_tier
+MBR-0000000001,CA,gold
+MBR-0000000002,TX,silver
+MBR-0000000003,NY,bronze
